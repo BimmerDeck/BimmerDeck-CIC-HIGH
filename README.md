@@ -23,7 +23,7 @@ Gauges, trips and diagnosis on the screen of your BMW with CIC HIGH
 | Version | Archive for the USB stick, without Windows |
 |---|---|
 | **1.14.7, stable** | [zip](../../raw/main/BimmerDeck-1.14.7-USB.zip) |
-| **1.18.1, test** | [zip](../../raw/main/BimmerDeck-1.18.1-USB.zip) |
+| **1.18.2, test** | [zip](../../raw/main/BimmerDeck-1.18.2-USB.zip) |
 | **1.15.1, previous test, CFW 0.12.0** | [zip](../../raw/main/BimmerDeck-1.15.1-USB.zip) |
 
 **You need:** CIC with the wide 8.8" screen and `REMOTE_HMI` coded active.
@@ -55,12 +55,16 @@ Gauges, trips and diagnosis on the screen of your BMW with CIC HIGH
 - Read and clear faults
 - Performance timer
 - Dynamics, injectors, battery and alternator
-- xDrive for all-wheel-drive cars (on the E series xDrive can be switched off while standing, until the ignition is switched off)
+- xDrive for all-wheel-drive cars (xDrive can be switched off until the ignition is switched off)
 - Export of trips and logs to the stick
 - CarPlay and Android Auto, the RADIO button switches between CarPlay and BimmerDeck
 - Strobe for closed areas
 
-**New in the test version:** The strobe on the E60 and E61 also finds the rings on the outputs of the daytime running lights, and engine data should stay on the screen while the strobe is open. If a pattern needs the low beam and it is off, the program asks for it, on every car. BACK stops at the main screen and no longer leaves BimmerDeck, MENU does. Boost on the Z4 35is should no longer disappear under acceleration. If the engine reports only zeros, the Injectors screen says so. The stick checks its files before installing and names the reason if it cannot install. Also since 1.15: an EGR health screen for diesels: requested and actual valve position over the last minute, the first turn to the particulate filter screen no longer takes a second, the rows of the vehicle status open the right screens, clock and date on every screen (24-hour, 12-hour or hidden, see the settings) and a first try of the strobe for the E60 and E61. CFW 0.12.5: it finds the way to the engine on the E60 and E61 by itself, gives the menu entry an id that 2009 CICs show, and opens the connection again when a control unit stops answering. The stick updates the older CFW 0.12.0 by itself. No CIC restart after the second BACK press, more readings for engines of the E and F series, settings after 1 second, export of trips and logs, the RADIO button works as in 1.14.7 again.
+**New in the test version:** If the engine data disappears while driving, the program no longer keeps CFW from opening the connection again, so the data should come back by itself. Dynamics now knows the DSC units of the whole E series: E60, E70, E84, E89, E90 xDrive, M3 and M5. Oil temperature is hidden when the car has no sensor for it. EGR health is also there on the F01 740xd and no longer complains without a reason on the F11. The first turns next to CarPlay should be faster.
+
+**Switching xDrive off, test version only:** now also on the F series and while driving. This has not been tried in a car yet. With xDrive off, stability control and ABS may work worse and the DSC lamp may come on. Try it for the first time standing still, in a closed area. The same button switches it on again, and so does switching the ignition off.
+
+**Earlier in the test versions:** The strobe on the E60 and E61 also finds the rings on the outputs of the daytime running lights, and engine data should stay on the screen while the strobe is open. If a pattern needs the low beam and it is off, the program asks for it, on every car. BACK stops at the main screen and no longer leaves BimmerDeck, MENU does. Boost on the Z4 35is should no longer disappear under acceleration. If the engine reports only zeros, the Injectors screen says so. The stick checks its files before installing and names the reason if it cannot install. Also since 1.15: an EGR health screen for diesels: requested and actual valve position over the last minute, the first turn to the particulate filter screen no longer takes a second, the rows of the vehicle status open the right screens, clock and date on every screen (24-hour, 12-hour or hidden, see the settings) and a first try of the strobe for the E60 and E61. CFW 0.12.5: it finds the way to the engine on the E60 and E61 by itself, gives the menu entry an id that 2009 CICs show, and opens the connection again when a control unit stops answering. The stick updates the older CFW 0.12.0 by itself. No CIC restart after the second BACK press, more readings for engines of the E and F series, settings after 1 second, export of trips and logs, the RADIO button works as in 1.14.7 again.
 
 **CarPlay and Android Auto:** everything installs with one program, you tick what you want. CarPlay works by cable or by Wi-Fi with an RTL8821CU USB adapter, Android Auto by cable. When another program is on the screen, only the music goes on and video does not load the CIC. They need your own certificate files (without them you can install BimmerDeck alone): put them into the `certificates` folder next to the program, the names are listed inside.
 
