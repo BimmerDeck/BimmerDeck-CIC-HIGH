@@ -131,3 +131,5 @@
 ## Обратная связь
 
 [Предложить идею](../../issues/new?template=b-2-idea-ru.yml) | [Сообщить об ошибке](../../issues/new?template=b-3-bug-ru.yml)
+
+[Поддержать проект](https://ko-fi.com/bimmerdeck)

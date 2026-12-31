@@ -131,3 +131,5 @@ Insert a stick prepared from the archive and choose "More", "Remove BimmerDeck".
 ## Feedback
 
 [Suggest an idea](../../issues/new?template=a-2-idea-en.yml) | [Report a problem](../../issues/new?template=a-3-bug-en.yml)
+
+[Support the project](https://ko-fi.com/bimmerdeck)
