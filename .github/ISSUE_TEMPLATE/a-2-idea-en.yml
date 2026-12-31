@@ -1,0 +1,50 @@
+name: "Suggest an idea"
+description: "What you miss in BimmerDeck"
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plain words are fine, no technical knowledge needed.
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What to add or change"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "When would you use it"
+      description: "For example: on the motorway I want to see the oil temperature without leaving the map."
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: "Model"
+      placeholder: "E91 320d"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Year"
+      placeholder: "2012"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: "Engine"
+      placeholder: "N47, 2.0 diesel, 184 hp"
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "No VIN, number plate or other personal data here"
+          required: true

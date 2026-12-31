@@ -1,0 +1,69 @@
+name: "Добавить свою машину"
+description: "Одна минута, и ваша машина появится в списке проверенных"
+title: "[Машина] "
+labels: ["car"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо! По таким отзывам другие владельцы понимают, стоит ли ставить BimmerDeck на такую же машину.
+  - type: input
+    id: car
+    attributes:
+      label: "Модель"
+      placeholder: "E91 320d"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Год выпуска"
+      placeholder: "2012"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: "Двигатель"
+      placeholder: "N47, 2.0 дизель, 184 л.с."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Версия BimmerDeck"
+      placeholder: "1.14.7"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: "Версия HMI вашей CIC"
+      description: "Флешка BimmerDeck, «Ещё», «Совместимость». Если не нашли, оставьте пустым."
+      placeholder: "B1107-501-1123L"
+    validations:
+      required: false
+  - type: dropdown
+    id: works
+    attributes:
+      label: "Что работает"
+      options:
+        - "Всё работает"
+        - "Всё работает, кроме (напишите ниже)"
+        - "Ничего не работает"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "Что не работает"
+      description: "Если всё работает, оставьте пустым. Например: топливо показано прочерком."
+    validations:
+      required: false
+  - type: checkboxes
+    id: private
+    attributes:
+      label: "Проверьте перед отправкой"
+      options:
+        - label: "Здесь нет VIN, номера машины и других личных данных"
+          required: true

@@ -1,0 +1,77 @@
+name: "Report a problem"
+description: "It does not install, open or stay open, or shows wrong values"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The more exact the description, the sooner the cause is found.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+      description: "What you did, what you saw and what you expected."
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: "Model"
+      placeholder: "E91 320d"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Year"
+      placeholder: "2012"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: "Engine"
+      placeholder: "N47, 2.0 diesel, 184 hp"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "BimmerDeck version"
+      placeholder: "1.14.7"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: "HMI version of your CIC"
+      description: "BimmerDeck stick, More, Compatibility. Leave empty if you cannot find it."
+      placeholder: "B1107-501-1123L"
+    validations:
+      required: false
+  - type: dropdown
+    id: carplay
+    attributes:
+      label: "CarPlay or Android Auto"
+      options:
+        - "None"
+        - "CarPlay inside the CIC"
+        - "Android Auto inside the CIC"
+        - "External box"
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: "Files and photos"
+      description: "Drop a photo of the screen and the file here. If the app opens: Settings, Export logs to USB, the BimmerDeck-log file from CFW_DATA/cic-telemetry (in 1.14.7: Save data to USB, file diag.txt). If it does not install: BimmerDeck.TXT from the stick."
+    validations:
+      required: false
+  - type: checkboxes
+    id: private
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "No VIN, number plate or other personal data here"
+          required: true

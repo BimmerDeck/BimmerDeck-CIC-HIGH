@@ -1,0 +1,77 @@
+name: "Сообщить об ошибке"
+description: "Не ставится, не открывается, закрывается или показывает неверно"
+title: "[Ошибка] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Чем точнее описание, тем быстрее найдётся причина.
+  - type: textarea
+    id: what
+    attributes:
+      label: "Что случилось"
+      description: "Что вы сделали, что увидели и что ожидали увидеть."
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: "Модель"
+      placeholder: "E91 320d"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Год выпуска"
+      placeholder: "2012"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: "Двигатель"
+      placeholder: "N47, 2.0 дизель, 184 л.с."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Версия BimmerDeck"
+      placeholder: "1.14.7"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: "Версия HMI вашей CIC"
+      description: "Флешка BimmerDeck, «Ещё», «Совместимость». Если не нашли, оставьте пустым."
+      placeholder: "B1107-501-1123L"
+    validations:
+      required: false
+  - type: dropdown
+    id: carplay
+    attributes:
+      label: "CarPlay или Android Auto"
+      options:
+        - "Нет"
+        - "CarPlay внутри CIC"
+        - "Android Auto внутри CIC"
+        - "Внешний блок"
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: "Файлы и фото"
+      description: "Перетащите сюда фото экрана и файл. Программа открывается: «Настройки», «Экспорт логов на USB», файл BimmerDeck-log из папки CFW_DATA/cic-telemetry (в 1.14.7: «Сохранить данные на USB», файл diag.txt). Не ставится: файл BimmerDeck.TXT с флешки."
+    validations:
+      required: false
+  - type: checkboxes
+    id: private
+    attributes:
+      label: "Проверьте перед отправкой"
+      options:
+        - label: "Здесь нет VIN, номера машины и других личных данных"
+          required: true

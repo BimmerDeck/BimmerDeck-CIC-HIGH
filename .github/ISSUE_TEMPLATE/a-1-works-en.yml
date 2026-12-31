@@ -1,0 +1,69 @@
+name: "Add your car"
+description: "One minute, and your car joins the list of checked cars"
+title: "[Car] "
+labels: ["car"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Reports like this show other owners whether BimmerDeck is worth trying in the same car.
+  - type: input
+    id: car
+    attributes:
+      label: "Model"
+      placeholder: "E91 320d"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: "Year"
+      placeholder: "2012"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: "Engine"
+      placeholder: "N47, 2.0 diesel, 184 hp"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "BimmerDeck version"
+      placeholder: "1.14.7"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: "HMI version of your CIC"
+      description: "BimmerDeck stick, More, Compatibility. Leave empty if you cannot find it."
+      placeholder: "B1107-501-1123L"
+    validations:
+      required: false
+  - type: dropdown
+    id: works
+    attributes:
+      label: "What works"
+      options:
+        - "Everything works"
+        - "Everything works except (write below)"
+        - "Nothing works"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "What does not work"
+      description: "Leave empty if everything works. For example: fuel shows dashes."
+    validations:
+      required: false
+  - type: checkboxes
+    id: private
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "No VIN, number plate or other personal data here"
+          required: true
