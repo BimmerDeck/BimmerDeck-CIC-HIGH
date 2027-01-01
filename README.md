@@ -178,12 +178,6 @@ The values in the pictures are examples.
 - Android Auto by cable
 - You need your own certificates: put them into the `certificates` folder next to the program
 
-## Switching xDrive off
-
-- Stability control and ABS may work worse, the DSC lamp may come on
-- Try it for the first time standing still, in a closed area
-- The same button switches it on again, and so does switching the ignition off
-
 ## Installation
 
 1. Run the program and choose a USB stick. **Everything on it will be erased.**
@@ -210,19 +204,6 @@ After installing, check the camera and parking display while parked first.
 <summary><b>Remove</b></summary>
 
 Insert a stick prepared from the archive and choose "More", "Remove BimmerDeck". Close the menu of the stick before driving.
-
-</details>
-
-<details>
-<summary><b>Strobe: read before use</b></summary>
-
-- Do not use it on public roads.
-- Choose the right headlight type first. "Bi-xenon with LED bulbs" only if the factory ballasts have been removed.
-- FRM3, FRM II with index 0E60 and the light module of the E60/E61 are supported. F20 and F30 in the test version only.
-- On the F20 and F30 the brake, fog and reversing lamps flash on both sides together, the turn signals along the whole side.
-- The brake lamps flash only when parked. Before you drive, check that the pedal lights them and releases them.
-- Any input stops the flashing.
-- Before driving, check while parked that the stalk switches the high beam on. If a headlight stays on, switch the ignition off.
 
 </details>
 
