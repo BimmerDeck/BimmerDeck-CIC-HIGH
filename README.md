@@ -162,8 +162,6 @@ The values in the pictures are examples.
 - CFW 0.12.7, updated by the stick itself
 - Clear message when the CIC gives no access to diagnosis
 
-Not tried in a car yet.
-
 ## New in 1.19.0, stable
 
 - Three styles
@@ -183,7 +181,6 @@ Not tried in a car yet.
 ## Switching xDrive off
 
 - Stability control and ABS may work worse, the DSC lamp may come on
-- Not tried in a car yet on the F series and while driving
 - Try it for the first time standing still, in a closed area
 - The same button switches it on again, and so does switching the ignition off
 
