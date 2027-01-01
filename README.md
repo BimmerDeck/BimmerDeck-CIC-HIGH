@@ -109,8 +109,8 @@ The values in the pictures are examples.
 
 | Version | Archive for the USB stick, without Windows |
 |---|---|
-| **1.14.7, stable** | [zip](../../raw/main/BimmerDeck-1.14.7-USB.zip) |
-| **1.19.0, test** | [zip](../../raw/main/BimmerDeck-1.19.0-USB.zip) |
+| **1.19.0, stable** | [zip](../../raw/main/BimmerDeck-1.19.0-USB.zip) |
+| **1.20.0, test** | [zip](../../raw/main/BimmerDeck-1.20.0-USB.zip) |
 | **1.15.1, previous test, CFW 0.12.0** | [zip](../../raw/main/BimmerDeck-1.15.1-USB.zip) |
 
 **You need:** CIC with the wide 8.8" screen and `REMOTE_HMI` coded active.
@@ -155,11 +155,11 @@ The values in the pictures are examples.
 - CarPlay and Android Auto, the RADIO button switches between CarPlay and BimmerDeck
 - Strobe for closed areas
 
-**New in the test version:** Three styles: standard, modern and classic, all with 3D parts. Choose one in the settings, row "Style". The battery screen shows the car with the body chosen in the settings. The strobe can also flash the rear lamps: brake lamps, turn signals, reversing and rear fog lamps. Choose where to flash on the page "Lamps, own pattern". The brake lamps flash only when parked, and pressing the brake pedal should light them at once as usual. This version has not been tried in a car yet. Before you drive after using the strobe, check that the pedal lights the brake lamps and releases them.
+**New in the test version:** The strobe is now made for the F01, F02, F10 and F11 too, where it used to stop at 3 seconds, and for the F20 and F30: front, rear and LED headlights. On the F20 and F30 the brake, fog and reversing lamps flash on both sides together, and the turn signals flash along the whole side. The diesels M47, M57, N47 and N57 show more about regeneration and the turbo, the petrol engines N45, N46, N62, N63, S65 and S85 more about oil, battery, throttle and boost. CFW 0.12.7 should lose engine data less often, the stick updates it by itself. If the CIC gives no access to diagnosis, the program says so instead of "other unit". This version has not been tried in a car yet.
 
-**Switching xDrive off, test version only:** now also on the F series and while driving. This has not been tried in a car yet. With xDrive off, stability control and ABS may work worse and the DSC lamp may come on. Try it for the first time standing still, in a closed area. The same button switches it on again, and so does switching the ignition off.
+**Switching xDrive off:** on the E and F series, standing still and while driving. Not tried in a car yet on the F series and while driving. With xDrive off, stability control and ABS may work worse and the DSC lamp may come on. Try it for the first time standing still, in a closed area. The same button switches it on again, and so does switching the ignition off.
 
-**Earlier in the test versions:** If the engine data disappears while driving, the program no longer keeps CFW from opening the connection again, so the data should come back by itself. Dynamics now knows the DSC units of the whole E series: E60, E70, E84, E89, E90 xDrive, M3 and M5. Oil temperature is hidden when the car has no sensor for it. EGR health is also there on the F01 740xd and no longer complains without a reason on the F11. The first turns next to CarPlay should be faster. The strobe on the E60 and E61 also finds the rings on the outputs of the daytime running lights, and engine data should stay on the screen while the strobe is open. If a pattern needs the low beam and it is off, the program asks for it, on every car. BACK stops at the main screen and no longer leaves BimmerDeck, MENU does. Boost on the Z4 35is should no longer disappear under acceleration. If the engine reports only zeros, the Injectors screen says so. The stick checks its files before installing and names the reason if it cannot install. Also since 1.15: an EGR health screen for diesels: requested and actual valve position over the last minute, the first turn to the particulate filter screen no longer takes a second, the rows of the vehicle status open the right screens, clock and date on every screen (24-hour, 12-hour or hidden, see the settings) and a first try of the strobe for the E60 and E61. CFW 0.12.5: it finds the way to the engine on the E60 and E61 by itself, gives the menu entry an id that 2009 CICs show, and opens the connection again when a control unit stops answering. The stick updates the older CFW 0.12.0 by itself. No CIC restart after the second BACK press, more readings for engines of the E and F series, settings after 1 second, export of trips and logs, the RADIO button works as in 1.14.7 again.
+**Added to the stable version since 1.14.7:** Three styles, row "Style" in the settings. Engine data lost while driving comes back by itself. Dynamics on the whole E series, EGR health for diesels, clock and date on every screen, a strobe for the E60 and E61 and with the rear lamps, more readings for engines of the E and F series. BACK stops at the main screen, MENU leaves BimmerDeck.
 
 **CarPlay and Android Auto:** everything installs with one program, you tick what you want. CarPlay works by cable or by Wi-Fi with an RTL8821CU USB adapter, Android Auto by cable. When another program is on the screen, only the music goes on and video does not load the CIC. They need your own certificate files (without them you can install BimmerDeck alone): put them into the `certificates` folder next to the program, the names are listed inside.
 
@@ -180,7 +180,7 @@ After installing, check the camera and parking display while parked first.
 
 - **Turn:** next screen or item
 - **Press:** open
-- **Hold for 1 second:** settings (2 seconds in 1.14.7)
+- **Hold for 1 second:** settings
 - **Left or BACK:** go back
 
 </details>
@@ -197,7 +197,8 @@ Insert a stick prepared from the archive and choose "More", "Remove BimmerDeck".
 
 - Do not use it on public roads.
 - Choose the right headlight type first. "Bi-xenon with LED bulbs" only if the factory ballasts have been removed.
-- FRM3 and FRM II with index 0E60 are supported.
+- FRM3, FRM II with index 0E60 and the light module of the E60/E61 are supported. F20 and F30 in the test version only.
+- The brake lamps flash only when parked. Before you drive, check that the pedal lights them and releases them.
 - Any input stops the flashing.
 - Before driving, check while parked that the stalk switches the high beam on. If a headlight stays on, switch the ignition off.
 

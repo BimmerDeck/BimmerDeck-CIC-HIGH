@@ -39,7 +39,7 @@ body:
     id: version
     attributes:
       label: "BimmerDeck version"
-      placeholder: "1.14.7"
+      placeholder: "1.19.0"
     validations:
       required: true
   - type: input
@@ -65,7 +65,7 @@ body:
     id: files
     attributes:
       label: "Files and photos"
-      description: "Drop a photo of the screen and the file here. If the app opens: Settings, Export logs to USB, the BimmerDeck-log file from CFW_DATA/cic-telemetry (in 1.14.7: Save data to USB, file diag.txt). If it does not install: BimmerDeck.TXT from the stick."
+      description: "Drop a photo of the screen and the file here. If the app opens: Settings, Export logs to USB, the BimmerDeck-log file from CFW_DATA/cic-telemetry. If it does not install: BimmerDeck.TXT from the stick."
     validations:
       required: false
   - type: checkboxes

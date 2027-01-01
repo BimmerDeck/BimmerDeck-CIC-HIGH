@@ -39,7 +39,7 @@ body:
     id: version
     attributes:
       label: "Версия BimmerDeck"
-      placeholder: "1.14.7"
+      placeholder: "1.19.0"
     validations:
       required: true
   - type: input
@@ -65,7 +65,7 @@ body:
     id: files
     attributes:
       label: "Файлы и фото"
-      description: "Перетащите сюда фото экрана и файл. Программа открывается: «Настройки», «Экспорт логов на USB», файл BimmerDeck-log из папки CFW_DATA/cic-telemetry (в 1.14.7: «Сохранить данные на USB», файл diag.txt). Не ставится: файл BimmerDeck.TXT с флешки."
+      description: "Перетащите сюда фото экрана и файл. Программа открывается: «Настройки», «Экспорт логов на USB», файл BimmerDeck-log из папки CFW_DATA/cic-telemetry. Не ставится: файл BimmerDeck.TXT с флешки."
     validations:
       required: false
   - type: checkboxes

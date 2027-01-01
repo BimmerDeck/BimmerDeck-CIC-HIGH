@@ -32,7 +32,7 @@ body:
     id: version
     attributes:
       label: "BimmerDeck version"
-      placeholder: "1.14.7"
+      placeholder: "1.19.0"
     validations:
       required: true
   - type: input
