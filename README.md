@@ -123,6 +123,7 @@ The values in the pictures are examples.
 | **BMW 320d** | E90 | N47 | 2010 |
 | **BMW 318d** | E90 | N47 | 2010 |
 | **BMW 320d** | E92 | N47 | 2008 |
+| **BMW 325d** | E93 | M57 | 2009 |
 | **BMW 320i** | F30 | N20 | 2012 |
 | **BMW 328i** | F30 | N20 | 2013 |
 | **BMW 116i** | F20 | N13 | 2013 |
@@ -131,8 +132,10 @@ The values in the pictures are examples.
 | **BMW 530xd** | F11 | N57 | 2011 |
 | **BMW 530d** | F10 | N57 | 2010 |
 | **BMW 525d** | F10 | N47 | 2012 |
+| **BMW 520d** | F10 | N47 | 2011 |
 | **BMW 740xd** | F01 | N57 | — |
 | **BMW X3** | F25 | N47 | 2012 |
+| **BMW X1 sDrive20d** | E84 | N47 | 2010 |
 | **BMW X5 3.0sd** | E70 | M57 | 2008 |
 | **BMW X5 40d** | E70 | N57D30B | 2012 |
 | **BMW Z4 35is** | E89 | N54 | 2013 |
