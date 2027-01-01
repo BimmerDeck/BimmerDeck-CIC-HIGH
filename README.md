@@ -1,5 +1,7 @@
 <div align="center">
 
+### [Open the BimmerDeck website](https://bimmerdeck.github.io/BimmerDeck-CIC-HIGH/)
+
 <img src="logo/BimmerDeck.png" width="120" alt="BimmerDeck">
 
 # BimmerDeck
