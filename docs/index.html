@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru" data-style="s">
+<head>
+<meta charset="utf-8">
+<title>BimmerDeck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Приборы, поездки и диагностика на штатном экране BMW с CIC">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Jost:wght@500&family=Unbounded:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0f12;--up:#171a1f;--dash:#22262c;--line:#343a42;--ink:#f3f4f5;--dim:#a9afb7;--acc:#d92d26;--lit:#ff6a5e;--head:"Golos Text";--hw:600;--hs:1}
+[data-style=m]{--bg:#070b1c;--up:#0e1634;--dash:#16214a;--line:#2b3a70;--ink:#f2f5ff;--dim:#a8b3d6;--acc:#2f55d4;--lit:#8aa9ff;--head:"Unbounded";--hw:400;--hs:.84}
+[data-style=c]{--bg:#14110e;--up:#1f1b17;--dash:#2c2721;--line:#453d34;--ink:#f6f1e9;--dim:#b8ada0;--acc:#bd420d;--lit:#ff8a4d;--head:"Jost";--hw:500;--hs:1.06}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+html[lang=ru] span[lang]:not([lang=ru]),html[lang=en] span[lang]:not([lang=en]),html[lang=pl] span[lang]:not([lang=pl]),html[lang=de] span[lang]:not([lang=de]){display:none!important}
+h1,h2,h3,.big{font-family:var(--head),"Golos Text",sans-serif;font-weight:var(--hw);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:calc(clamp(34px,5.2vw,60px)*var(--hs))}
+h2{font-size:calc(clamp(28px,3.6vw,42px)*var(--hs))}
+h3{font-size:calc(20px*var(--hs));line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.in{width:min(1200px,100% - 2*max(20px,4vw));margin-inline:auto}
+.dim{color:var(--dim)}
+section{padding-block:clamp(56px,8vw,112px)}
+
+header{display:flex;align-items:center;gap:28px;padding-block:14px}
+header>a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+header>a:hover{text-decoration:underline}
+header .name{gap:11px;font-weight:600;font-size:18px;margin-right:auto;text-decoration:none}
+header .name img{width:36px;height:36px;border-radius:8px}
+header .kofi{color:var(--lit);font-weight:500}
+select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--up);color:var(--ink);font:16px "Golos Text",sans-serif;padding:0 8px}
+
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 56px;align-items:end;padding-block:clamp(24px,4vw,56px) clamp(32px,4vw,52px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid var(--line)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--ink)}
+
+/* dashboard */
+.dash{background:linear-gradient(var(--dash),var(--bg) 92%);border-radius:50% 50% 0 0/70px 70px 0 0;padding:clamp(22px,3.4vw,46px) 0 clamp(36px,5vw,64px);position:relative}
+.dash::before{content:"";position:absolute;inset:9px 0 auto;height:90px;border-top:1px dashed var(--line);border-radius:inherit;pointer-events:none}
+.unit{width:min(1000px,100% - 24px);margin-inline:auto;position:relative;background:#050607;border-radius:clamp(9px,1.5vw,18px);padding:clamp(6px,1.1vw,14px);box-shadow:inset 0 1px 0 #ffffff24,inset 0 -1px 0 #000,0 22px 40px -18px #000c}
+.unit img{width:100%;height:auto;aspect-ratio:8/3;border-radius:4px;background:#000}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);width:min(1000px,100% - 24px);margin:clamp(16px,2vw,24px) auto 0;gap:8px}
+.keys button,.radio{min-height:58px;border-radius:8px;background:linear-gradient(#ffffff12,#ffffff05);box-shadow:inset 0 1px 0 #ffffff1f,0 2px 4px #0007;border-bottom:3px solid transparent;padding:6px 4px;font-weight:500}
+.keys [aria-pressed=true]{border-color:var(--lit)}
+.keys button:not([aria-pressed=true]){color:var(--dim)}
+.keys button:hover{color:var(--ink)}
+.cap{text-align:center;margin:16px auto 0;padding-inline:20px;font-size:14px}
+
+/* cars */
+.cars{background:var(--up)}
+.find{display:grid;grid-template-columns:1fr 1.25fr;gap:24px 56px;align-items:end}
+.find p{margin-top:14px}
+label{display:block;margin-bottom:8px;font-weight:500}
+input{width:100%;height:60px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 20px "Golos Text",sans-serif;padding:0 18px;appearance:none}
+input::placeholder{color:var(--dim);opacity:1;font-weight:400}
+.tips{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.tips button{min-height:44px;padding:0;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:5px}
+#count{margin:30px 0 14px;font-weight:500}
+#list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+#list li{display:grid;grid-template-columns:2.2fr 1.3fr 1.6fr 1fr;gap:12px;align-items:center;min-height:54px;border-top:1px solid var(--line)}
+#list i{font-style:normal;font-weight:400}
+#list b{font-weight:600;font-size:18px}
+#list .big{font-size:calc(22px*var(--hs))}
+#list li span:last-child{text-align:right}
+#all{display:none;margin-top:10px}
+#none{background:var(--bg);border-radius:10px;padding:28px;margin-top:28px}
+#none .btn{margin-top:18px}
+[hidden]{display:none!important}
+.more{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+
+/* screens */
+.tabs{display:flex;gap:6px 26px;flex-wrap:wrap;margin:22px 0 20px}
+.tabs button{min-height:44px;padding:0;color:var(--dim);border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--lit)}
+.view{display:grid;grid-template:"u t" "s t"/minmax(0,1fr) 250px;gap:20px 48px;align-items:center}
+.view .unit{width:100%;grid-area:u}.turn p{font-size:14px}
+.turn{grid-area:t;display:grid;justify-items:center;gap:14px;text-align:center}
+.knob{display:flex;align-items:center;gap:6px}
+.knob button{width:48px;height:64px;padding:0;display:grid;place-items:center}
+.knob button svg{width:30px;height:30px}
+.knob svg.k{width:138px;height:138px}
+#spin{transition:transform .28s ease-out;transform-origin:80px 80px}
+.say{grid-area:s}
+.say p{margin-top:6px;min-height:3.1em}
+
+/* radio */
+.phone{background:var(--up)}
+.phone .in{display:grid;grid-template-columns:1fr 1.2fr;gap:36px 64px;align-items:center}
+.phone p{margin-top:16px}
+.radio{display:block;width:170px;margin:18px auto 0;letter-spacing:.06em}
+.radio:active{transform:translateY(1px)}
+#cp{width:100%;display:block;border-radius:4px}
+
+/* install */
+ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px}
+ol svg{width:100%;height:150px;display:block;margin-bottom:20px;background:var(--up);border-radius:10px}
+ol p{margin-top:8px;color:var(--dim)}
+.note{margin-top:32px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px}
+
+/* download */
+.get{background:var(--acc);color:#fff}
+.get .in{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;align-items:start}
+.get p{margin-top:14px}
+.get .btn{background:#fff;color:#111;border-color:#fff;margin-top:24px;min-height:56px;font-size:18px}
+.get li a span{text-decoration:none}
+.get li a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;border-top:1px solid #ffffff73;text-decoration:none}
+.get ul{list-style:none;margin:10px 0 0;padding:0;border-bottom:1px solid #ffffff73}
+.get li a:hover span:last-child{text-decoration:none}
+.get li a>span:last-child{flex:none}
+.get li span:last-child{text-decoration:underline;text-underline-offset:4px}
+.get li .big{font-size:calc(26px*var(--hs));margin-right:12px}
+.help{background:var(--acc);color:#fff;padding-block:26px}
+.help .in{display:flex;flex-wrap:wrap;gap:18px 48px;align-items:center;justify-content:space-between}
+.help p{margin-top:6px}
+.help .btn{background:#fff;border-color:#fff;color:#111}
+.links{padding-block:28px}.links .in{display:flex;flex-wrap:wrap;gap:4px 40px}
+.links a{display:flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--dim);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(max-width:860px){
+ header{gap:14px}header>a:not(.name,.kofi){display:none}
+ .top,.find,.phone .in,.get .in{grid-template-columns:minmax(0,1fr)}
+ .view{grid-template:"u" "s" "t"/minmax(0,1fr)}
+ ol,.note{grid-template-columns:minmax(0,1fr)}
+ .dash{border-radius:50% 50% 0 0/34px 34px 0 0}
+}
+@media(max-width:560px){
+ header .name{font-size:0;gap:0}.help .btn{width:100%;justify-content:center}
+ .tabs{gap:0 clamp(10px,4.4vw,26px)}.tabs button{font-size:15px}.keys button{font-size:14px}
+ #list.cut li:nth-child(n+11){display:none}#list.cut+#all{display:inline-flex}
+ .view .unit{width:calc(100% + 24px);margin-inline:-12px}
+ .acts .btn{flex:1 1 100%;justify-content:center}
+ .get .btn{width:100%;justify-content:center}
+ #list li{gap:8px;font-size:15px;min-height:50px}#list b{font-size:16px}#list .big{font-size:calc(18px*var(--hs))}#list i{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#spin{transition:none}}
+</style>
+</head>
+<body>
+<header class="in">
+ <a class="name" href="#top"><img src="logo.png" alt="">BimmerDeck</a>
+ <a href="#cars"><span lang="ru">Машины</span><span lang="en">Cars</span><span lang="pl">Auta</span><span lang="de">Autos</span></a>
+ <a href="#screens"><span lang="ru">Экраны</span><span lang="en">Screens</span><span lang="pl">Ekrany</span><span lang="de">Ansichten</span></a>
+ <a href="#install"><span lang="ru">Установка</span><span lang="en">Install</span><span lang="pl">Instalacja</span><span lang="de">Installation</span></a>
+ <a href="#get"><span lang="ru">Скачать</span><span lang="en">Download</span><span lang="pl">Pobierz</span><span lang="de">Download</span></a>
+ <a class="kofi" href="https://ko-fi.com/bimmerdeck"><span lang="ru">Поддержать</span><span lang="en">Support</span><span lang="pl">Wesprzyj</span><span lang="de">Unterstützen</span></a>
+ <select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="pl">Polski</option><option value="de">Deutsch</option></select>
+</header>
+
+<main id="top">
+<div class="in top">
+ <h1><span lang="ru">Ваш BMW расскажет о&nbsp;себе больше</span><span lang="en">Your BMW has more to tell you</span><span lang="pl">Twoje BMW ma Ci więcej do powiedzenia</span><span lang="de">Ihr BMW hat mehr zu erzählen</span></h1>
+ <div>
+  <p><span lang="ru">BimmerDeck показывает приборы, поездки и диагностику прямо на штатном экране CIC. Управляется родным джойстиком. Бесплатно.</span><span lang="en">BimmerDeck puts gauges, trips and diagnostics on the factory CIC screen. You control it with the original iDrive knob. Free.</span><span lang="pl">BimmerDeck pokazuje zegary, trasy i diagnostykę na fabrycznym ekranie CIC. Sterujesz oryginalnym pokrętłem iDrive. Za darmo.</span><span lang="de">BimmerDeck bringt Anzeigen, Fahrten und Diagnose auf den originalen CIC-Bildschirm. Bedient wird es mit dem originalen iDrive-Controller. Kostenlos.</span></p>
+  <div class="acts"><a class="btn main" href="#get"><span lang="ru">Скачать</span><span lang="en">Download</span><span lang="pl">Pobierz</span><span lang="de">Download</span></a><a class="btn" href="#cars"><span lang="ru">Найти свою машину</span><span lang="en">Find your car</span><span lang="pl">Znajdź swoje auto</span><span lang="de">Ihr Auto finden</span></a></div>
+ </div>
+</div>
+<div class="dash">
+ <div class="unit"><img id="hero" src="screens/standard/track-ru.webp" width="800" height="300" alt=""></div>
+ <div class="keys" id="keys">
+  <button data-s="s"><span lang="ru">Стандартный</span><span lang="en">Standard</span><span lang="pl">Standardowy</span><span lang="de">Standard</span></button>
+  <button data-s="m"><span lang="ru">Современный</span><span lang="en">Modern</span><span lang="pl">Nowoczesny</span><span lang="de">Modern</span></button>
+  <button data-s="c"><span lang="ru">Классический</span><span lang="en">Classic</span><span lang="pl">Klasyczny</span><span lang="de">Klassisch</span></button>
+ </div>
+ <p class="cap dim"><span lang="ru">Три стиля на выбор. Нажмите, и сайт переоденется вместе с экраном.</span><span lang="en">Three styles to choose from. Press one and the site changes along with the screen.</span><span lang="pl">Trzy style do wyboru. Naciśnij, a strona zmieni się razem z ekranem.</span><span lang="de">Drei Stile zur Auswahl. Ein Druck, und die Seite wechselt mit dem Bildschirm.</span></p>
+</div>
+
+<div class="help"><div class="in"><div><h3><span lang="ru">Нравится BimmerDeck?</span><span lang="en">Enjoying BimmerDeck?</span><span lang="pl">Podoba Ci się BimmerDeck?</span><span lang="de">Gefällt Ihnen BimmerDeck?</span></h3>
+ <p><span lang="ru">Программа бесплатная. Если хотите помочь, проект можно поддержать на Ko-fi.</span><span lang="en">The program is free. If you would like to help, you can support the project on Ko-fi.</span><span lang="pl">Program jest darmowy. Jeśli chcesz pomóc, możesz wesprzeć projekt na Ko-fi.</span><span lang="de">Das Programm ist kostenlos. Wenn Sie helfen möchten, können Sie das Projekt auf Ko-fi unterstützen.</span></p></div>
+ <a class="btn" href="https://ko-fi.com/bimmerdeck"><span lang="ru">Поддержать проект</span><span lang="en">Support the project</span><span lang="pl">Wesprzyj projekt</span><span lang="de">Projekt unterstützen</span></a></div></div>
+
+<section class="cars" id="cars"><div class="in">
+ <div class="find">
+  <div><h2><span lang="ru">Есть ли здесь ваша машина?</span><span lang="en">Is your car on the list?</span><span lang="pl">Czy jest tu Twoje auto?</span><span lang="de">Ist Ihr Auto dabei?</span></h2>
+  <p class="dim"><span lang="ru">На этих машинах BimmerDeck проверен, но может работать и на других. Список обновляется после тестов.</span><span lang="en">BimmerDeck has been tested on these cars, but it may work on others too. The list is updated after tests.</span><span lang="pl">Na tych autach BimmerDeck został sprawdzony, ale może działać też na innych. Lista jest aktualizowana po testach.</span><span lang="de">Auf diesen Autos wurde BimmerDeck getestet, es kann aber auch auf anderen laufen. Die Liste wird nach Tests aktualisiert.</span></p></div>
+  <div><label for="q"><span lang="ru">Модель, кузов, мотор или год</span><span lang="en">Model, body, engine or year</span><span lang="pl">Model, nadwozie, silnik lub rok</span><span lang="de">Modell, Baureihe, Motor oder Baujahr</span></label>
+  <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="320d E90">
+  <div class="tips" id="tips"></div></div>
+ </div>
+ <p id="count" aria-live="polite"></p>
+ <ul id="list" class="cut"></ul>
+ <button class="btn" id="all"><span lang="ru">Показать все машины</span><span lang="en">Show all cars</span><span lang="pl">Pokaż wszystkie auta</span><span lang="de">Alle Autos zeigen</span></button>
+ <div id="none" hidden>
+  <h3><span lang="ru">Такой машины в списке пока нет</span><span lang="en">That car is not on the list yet</span><span lang="pl">Tego auta nie ma jeszcze na liście</span><span lang="de">Dieses Auto steht noch nicht auf der Liste</span></h3>
+  <p class="dim" style="margin-top:8px"><span lang="ru">Но BimmerDeck может заработать и на ней. Проверьте, что у вас CIC с широким экраном 8,8".</span><span lang="en">BimmerDeck may still work on it. Check that you have a CIC with the wide 8.8" screen.</span><span lang="pl">BimmerDeck może jednak na nim działać. Sprawdź, czy masz CIC z szerokim ekranem 8,8".</span><span lang="de">BimmerDeck kann trotzdem darauf laufen. Prüfen Sie, ob Sie ein CIC mit dem breiten 8,8"-Bildschirm haben.</span></p>
+ </div>
+ <div class="more"><a class="btn" data-issue="works"><span lang="ru">Добавить свою машину</span><span lang="en">Add your car</span><span lang="pl">Dodaj swoje auto</span><span lang="de">Ihr Auto hinzufügen</span></a>
+ <p class="dim"><span lang="ru">Нужны CIC с экраном 8,8" и включённая кодировка REMOTE_HMI.</span><span lang="en">You need a CIC with the 8.8" screen and REMOTE_HMI coded active.</span><span lang="pl">Potrzebny jest CIC z ekranem 8,8" i włączone kodowanie REMOTE_HMI.</span><span lang="de">Nötig sind ein CIC mit 8,8"-Bildschirm und die aktive Codierung REMOTE_HMI.</span></p></div>
+</div></section>
+
+<section id="screens"><div class="in">
+ <h2><span lang="ru">Покрутите, как в машине</span><span lang="en">Turn the knob, as in the car</span><span lang="pl">Pokręć jak w aucie</span><span lang="de">Drehen Sie wie im Auto</span></h2>
+ <div class="tabs" id="tabs"></div>
+ <div class="view">
+  <div class="unit"><img id="shot" src="screens/standard/dials-ru.webp" width="800" height="300" alt=""></div>
+  <div class="turn"><div class="knob">
+   <button id="prev" aria-label="Предыдущий экран"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4Q7 9 9 24M3 18l6 7 6-6"/></svg></button>
+   <svg class="k" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3e6e9"/><stop offset=".5" stop-color="#7d838a"/><stop offset="1" stop-color="#34383d"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#15171a"/><stop offset="1" stop-color="#3a3e44"/></linearGradient></defs>
+    <ellipse cx="80" cy="90" rx="74" ry="68" fill="#0008"/><circle cx="80" cy="80" r="74" fill="url(#a)"/><circle cx="80" cy="80" r="68" fill="#1b1d20"/>
+    <g id="spin"></g><circle cx="80" cy="80" r="50" fill="url(#a)"/><circle cx="80" cy="80" r="47.500" fill="url(#b)"/>
+   </svg>
+   <button id="next" aria-label="Следующий экран"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4Q23 9 21 24M15 19l6 6 6-7"/></svg></button></div>
+  <p class="dim"><span lang="ru">Повернуть: следующий экран. Нажать: открыть. Влево: назад.</span><span lang="en">Turn: next screen. Press: open. Left: back.</span><span lang="pl">Obrót: następny ekran. Naciśnięcie: otwórz. W lewo: wstecz.</span><span lang="de">Drehen: nächste Ansicht. Drücken: öffnen. Links: zurück.</span></p></div>
+  <div class="say" aria-live="polite"><h3 id="sn"></h3><p class="dim" id="sd"></p></div>
+ </div>
+</div></section>
+
+<section class="phone"><div class="in">
+ <div><h2><span lang="ru">CarPlay и Android Auto рядом</span><span lang="en">CarPlay and Android Auto alongside</span><span lang="pl">CarPlay i Android Auto obok</span><span lang="de">CarPlay und Android Auto daneben</span></h2>
+ <p><span lang="ru">Ставятся той же программой, нужное отмечаете галочками. Кнопка RADIO переключает между CarPlay и BimmerDeck, музыка при этом играет дальше.</span><span lang="en">One program installs everything, you tick what you want. The RADIO button switches between CarPlay and BimmerDeck while the music plays on.</span><span lang="pl">Wszystko instaluje jeden program, zaznaczasz to, czego chcesz. Przycisk RADIO przełącza między CarPlay a BimmerDeck, a muzyka gra dalej.</span><span lang="de">Ein Programm installiert alles, Sie haken an, was Sie möchten. Die Taste RADIO wechselt zwischen CarPlay und BimmerDeck, die Musik läuft weiter.</span></p>
+ <p class="dim"><span lang="ru">CarPlay работает по кабелю или по Wi-Fi через USB-адаптер с чипом RTL8821CU, Android Auto по кабелю. Для них нужны свои файлы сертификатов. Без них можно поставить только BimmerDeck.</span><span lang="en">CarPlay works by cable or over Wi-Fi with an RTL8821CU USB adapter, Android Auto by cable. Both need your own certificate files. Without them you can install BimmerDeck alone.</span><span lang="pl">CarPlay działa po kablu lub przez Wi-Fi z adapterem USB RTL8821CU, Android Auto po kablu. Oba wymagają własnych plików certyfikatów. Bez nich można zainstalować sam BimmerDeck.</span><span lang="de">CarPlay läuft per Kabel oder über WLAN mit einem USB-Adapter RTL8821CU, Android Auto per Kabel. Beide brauchen eigene Zertifikatsdateien. Ohne sie lässt sich BimmerDeck allein installieren.</span></p></div>
+ <div><div class="unit" style="width:100%"><img id="menu" src="screens/standard/menu-ru.webp" width="800" height="300" alt="BimmerDeck" loading="lazy">
+  <svg id="cp" viewBox="0 0 800 300" hidden role="img" aria-label="CarPlay"><rect width="800" height="300" fill="#101114"/><rect x="28" y="28" width="470" height="244" rx="20" fill="#26323a"/><path d="M28 210L190 150 300 190 498 90M140 28L190 150 160 272M390 28L420 130 400 272" stroke="#44545f" stroke-width="13" fill="none"/><path d="M168 240L190 150 300 190 410 135" stroke="#4aa3ff" stroke-width="11" fill="none" stroke-linejoin="round"/><path d="M168 218l16 36-16-8-16 8z" fill="#fff"/><rect x="518" y="28" width="254" height="244" rx="20" fill="#24262b"/><rect x="542" y="50" width="92" height="92" rx="10" fill="#c9563f"/><circle cx="588" cy="96" r="26" fill="#f0c9a0"/><text x="650" y="92" fill="#fff" font-size="21" font-family="Golos Text,sans-serif">CarPlay</text><text x="650" y="120" fill="#a9afb7" font-size="17" font-family="Golos Text,sans-serif">2:14</text><path d="M542 172h206" stroke="#55585f" stroke-width="5" stroke-linecap="round"/><path d="M542 172h92" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M634 204v40M656 204v40" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M590 206v36l-26-18zM700 206v36l26-18z" fill="#fff"/></svg></div>
+  <button class="radio" id="radio">RADIO</button></div>
+</div></section>
+
+<section id="install"><div class="in">
+ <h2><span lang="ru">Флешка, зажигание, готово</span><span lang="en">USB stick, ignition, done</span><span lang="pl">Pendrive, zapłon, gotowe</span><span lang="de">USB-Stick, Zündung, fertig</span></h2>
+ <ol>
+  <li><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M70 30h150a8 8 0 018 8v70H62V38a8 8 0 018-8z" fill="var(--dash)"/><rect x="72" y="40" width="146" height="58" fill="var(--bg)"/><path d="M48 108h194l10 12H38z" fill="var(--line)"/><path d="M84 54h70M84 68h96" stroke="var(--dim)" stroke-width="5"/><rect x="84" y="80" width="44" height="10" rx="2" fill="var(--acc)"/><rect x="262" y="106" width="16" height="12" fill="#c8ccd1"/><rect x="276" y="102" width="40" height="20" rx="4" fill="var(--lit)"/></svg>
+  <h3><span lang="ru">Подготовьте флешку</span><span lang="en">Prepare the stick</span><span lang="pl">Przygotuj pendrive</span><span lang="de">Stick vorbereiten</span></h3><p><span lang="ru">Запустите программу и выберите флешку. Всё на ней будет стёрто.</span><span lang="en">Run the program and choose a USB stick. Everything on it will be erased.</span><span lang="pl">Uruchom program i wybierz pendrive. Wszystko na nim zostanie usunięte.</span><span lang="de">Programm starten und USB-Stick wählen. Alles darauf wird gelöscht.</span></p></li>
+  <li><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 52Q160 10 320 52V150H0z" fill="var(--dash)"/><rect x="62" y="50" width="196" height="76" rx="7" fill="#050607"/><rect x="69" y="57" width="182" height="62" fill="var(--bg)"/><rect x="90" y="92" width="140" height="7" fill="var(--line)"/><rect x="90" y="92" width="88" height="7" fill="var(--lit)"/><path d="M90 76h64" stroke="var(--ink)" stroke-width="5"/></svg>
+  <h3><span lang="ru">Вставьте в машине</span><span lang="en">Insert it in the car</span><span lang="pl">Włóż go w aucie</span><span lang="de">Im Auto einstecken</span></h3><p><span lang="ru">На стоянке включите зажигание, дождитесь загрузки CIC и вставьте флешку.</span><span lang="en">While parked, switch the ignition on, wait for the CIC to start and insert the stick.</span><span lang="pl">Na postoju włącz zapłon, poczekaj na uruchomienie CIC i włóż pendrive.</span><span lang="de">Im Stand die Zündung einschalten, warten, bis das CIC gestartet ist, und den Stick einstecken.</span></p></li>
+  <li><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 52Q160 10 320 52V150H0z" fill="var(--dash)"/><rect x="62" y="50" width="196" height="76" rx="7" fill="#050607"/><rect x="69" y="57" width="182" height="62" fill="var(--bg)"/><g fill="none" stroke="var(--line)" stroke-width="6"><path d="M91 104a21 21 0 1138 0M191 104a21 21 0 1138 0"/></g><g fill="none" stroke="var(--lit)" stroke-width="6"><path d="M91 104a21 21 0 0126-28M191 104a21 21 0 0134-24"/></g><path d="M146 84h28M146 98h28" stroke="var(--ink)" stroke-width="5"/></svg>
+  <h3><span lang="ru">Откройте BimmerDeck</span><span lang="en">Open BimmerDeck</span><span lang="pl">Otwórz BimmerDeck</span><span lang="de">BimmerDeck öffnen</span></h3><p><span lang="ru">После перезапуска он в меню «Информация об автомобиле».</span><span lang="en">After the restart it is in the "Vehicle information" menu.</span><span lang="pl">Po restarcie jest w menu „Informacje o pojeździe”.</span><span lang="de">Nach dem Neustart finden Sie es im Menü „Fahrzeuginfo“.</span></p></li>
+ </ol>
+ <div class="note dim">
+  <p><span lang="ru">С CarPlay сохранение журналов может занять несколько минут. Полоса стоит, это нормально: флешку не вынимайте.</span><span lang="en">With CarPlay, saving the logs can take a few minutes. The bar stands still, that is normal: leave the stick in.</span><span lang="pl">Z CarPlay zapis logów może potrwać kilka minut. Pasek stoi, to normalne: nie wyjmuj pendrive’a.</span><span lang="de">Mit CarPlay kann das Speichern der Protokolle einige Minuten dauern. Der Balken steht still, das ist normal: Stick stecken lassen.</span></p>
+  <p><span lang="ru">После установки сначала проверьте на стоянке камеру и парктроник.</span><span lang="en">After installing, check the camera and parking display while parked first.</span><span lang="pl">Po instalacji najpierw sprawdź na postoju kamerę i czujniki parkowania.</span><span lang="de">Nach der Installation zuerst im Stand Kamera und Einparkhilfe prüfen.</span></p>
+  <p><span lang="ru">Удалить можно той же флешкой из архива: «Ещё», «Удалить BimmerDeck».</span><span lang="en">To remove it, use a stick made from the archive: "More", "Remove BimmerDeck".</span><span lang="pl">Usuniesz go pendrive’em z archiwum: „More”, „Remove BimmerDeck”.</span><span lang="de">Entfernen mit einem Stick aus dem Archiv: „More“, „Remove BimmerDeck“.</span></p>
+ </div>
+</div></section>
+
+<section class="get" id="get"><div class="in">
+ <div><h2><span lang="ru">Скачать BimmerDeck</span><span lang="en">Download BimmerDeck</span><span lang="pl">Pobierz BimmerDeck</span><span lang="de">BimmerDeck herunterladen</span></h2>
+ <p><span lang="ru">Одна программа для Windows. Нужную версию выбираете в списке, флешку она подготовит сама.</span><span lang="en">One program for Windows. Choose the version in its list and it prepares the stick for you.</span><span lang="pl">Jeden program dla Windows. Wybierasz wersję z listy, a on przygotuje pendrive.</span><span lang="de">Ein Programm für Windows. Version in der Liste wählen, den Stick bereitet es selbst vor.</span></p>
+ <a class="btn" href="https://github.com/BimmerDeck/BimmerDeck-CIC-HIGH/raw/main/BimmerDeck.zip"><span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span><span lang="pl">Pobierz dla Windows</span><span lang="de">Für Windows herunterladen</span></a>
+ <p><span lang="ru">Всё, что вы делаете с BimmerDeck, вы делаете на свой страх и риск.</span><span lang="en">You install and use BimmerDeck entirely at your own risk.</span><span lang="pl">Wszystko, co robisz z BimmerDeck, robisz na własne ryzyko.</span><span lang="de">Installation und Nutzung von BimmerDeck erfolgen auf eigene Gefahr.</span></p></div>
+ <div><h3><span lang="ru">Без Windows: архив на пустую флешку FAT32</span><span lang="en">No Windows: unpack to an empty FAT32 stick</span><span lang="pl">Bez Windows: rozpakuj na pusty pendrive FAT32</span><span lang="de">Ohne Windows: auf einen leeren FAT32-Stick entpacken</span></h3><ul id="vers"></ul></div>
+</div></section>
+
+<section class="links"><div class="in"><a data-issue="idea"><span lang="ru">Предложить идею</span><span lang="en">Suggest an idea</span><span lang="pl">Zaproponuj pomysł</span><span lang="de">Idee vorschlagen</span></a><a data-issue="bug"><span lang="ru">Сообщить об ошибке</span><span lang="en">Report a problem</span><span lang="pl">Zgłoś błąd</span><span lang="de">Fehler melden</span></a><a href="https://github.com/BimmerDeck/BimmerDeck-CIC-HIGH"><span lang="ru">Страница на GitHub</span><span lang="en">Project page on GitHub</span><span lang="pl">Strona na GitHubie</span><span lang="de">Projektseite auf GitHub</span></a></div></section>
+</main>
+<footer><div class="in"><span>BimmerDeck</span><span><span lang="ru">Значения на экранах для примера. Независимый проект, не связан с BMW.</span><span lang="en">Values on the screens are examples. Independent project, not affiliated with BMW.</span><span lang="pl">Wartości na ekranach są przykładowe. Niezależny projekt, niezwiązany z BMW.</span><span lang="de">Werte auf den Bildschirmen sind Beispiele. Unabhängiges Projekt, nicht mit BMW verbunden.</span></span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,repo='https://github.com/BimmerDeck/BimmerDeck-CIC-HIGH';
+const cars=`320d|E91|N47D20C|2012
+320d|E90|N47|2010
+318d|E90|N47|2010
+320d|E92|N47|2008
+325d|E93|M57|2009
+320i|F30|N20|2012
+328i|F30|N20|2013
+116i|F20|N13|2013
+520d|E61|N47|2010
+M5|E60|S85|2008
+530xd|F11|N57|2011
+530d|F10|N57|2010
+525d|F10|N47|2012
+520d|F10|N47|2011
+740xd|F01|N57|—
+X3|F25|N47|2012
+X1 sDrive20d|E84|N47|2010
+X5 3.0sd|E70|M57|2008
+X5 40d|E70|N57D30B|2012
+Z4 35is|E89|N54|2013`.trim().split('\n').map(r=>r.split('|'));
+const vers=[['1.19.0','стабильная','stable','stabilna','stabil'],['1.20.0','тестовая','test','testowa','Testversion']];
+const groups=[['Приборы','Gauges','Zegary','Anzeigen'],['Двигатель','Engine','Silnik','Motor'],['Поездки','Trips','Trasy','Fahrten'],['Машина','Car','Auto','Auto']];
+// file, group, name ru/en, text ru/en
+const scr=[
+['dials',0,'Спорт-приборы','Sport gauges','Zegary sportowe','Sportanzeigen','Мощность и момент крупно, под ними наддув, рампа, температуры и обороты.','Power and torque up front, with boost, rail pressure, temperatures and revs below.','Moc i moment na pierwszym planie, niżej doładowanie, ciśnienie w listwie, temperatury i obroty.','Leistung und Drehmoment groß, darunter Ladedruck, Raildruck, Temperaturen und Drehzahl.'],
+['track',0,'Трек-приборы','Track gauges','Zegary torowe','Track-Anzeigen','Обороты во всю ширину, мощность, наддув, скорость и температуры на одном экране.','Full-width revs, with power, boost, speed and temperatures on one screen.','Obroty na całą szerokość, moc, doładowanie, prędkość i temperatury na jednym ekranie.','Drehzahl über die ganze Breite, dazu Leistung, Ladedruck, Geschwindigkeit und Temperaturen.'],
+['sensors',0,'Датчики','Sensors','Czujniki','Sensoren','Показания датчиков двигателя одним взглядом.','Engine sensor readings at a glance.','Odczyty czujników silnika na jeden rzut oka.','Die Werte der Motorsensoren auf einen Blick.'],
+['timer',0,'Замеры разгона','Performance timer','Pomiar przyspieszenia','Beschleunigungsmessung','Засекает разгон прямо на экране машины.','Times your acceleration right on the car screen.','Mierzy przyspieszenie prosto na ekranie auta.','Misst die Beschleunigung direkt auf dem Bildschirm im Auto.'],
+['ready',1,'Готовность двигателя','Engine readiness','Gotowość silnika','Motorbereitschaft','Показывает, прогрелся ли мотор.','Shows whether the engine is warmed up.','Pokazuje, czy silnik jest rozgrzany.','Zeigt, ob der Motor warm ist.'],
+['dpf',1,'Сажевый фильтр','Particulate filter','Filtr cząstek stałych','Partikelfilter','Сколько сажи и золы, идёт ли прожиг и когда был прошлый.','Soot and ash, whether a regeneration is running and when the last one was.','Ile jest sadzy i popiołu, czy trwa wypalanie i kiedy było poprzednie.','Ruß und Asche, ob eine Regeneration läuft und wann die letzte war.'],
+['egr',1,'Впуск и ЕГР','Intake and EGR','Dolot i EGR','Ansaugung und AGR','Впуск и клапан ЕГР: заданное и настоящее.','Intake and EGR valve: requested and actual.','Dolot i zawór EGR: wartość zadana i rzeczywista.','Ansaugung und AGR-Ventil: Soll und Ist.'],
+['injectors',1,'Форсунки','Injectors','Wtryskiwacze','Injektoren','Коррекция по каждому цилиндру.','Correction for each cylinder.','Korekta dla każdego cylindra.','Korrektur für jeden Zylinder.'],
+['trip',2,'Поездка','Trip','Trasa','Fahrt','Расход, запас хода и итоги поездки. Поездки можно выгрузить на флешку.','Consumption, range and trip totals. Trips can be exported to a USB stick.','Spalanie, zasięg i podsumowanie trasy. Trasy można zapisać na pendrive.','Verbrauch, Reichweite und Fahrtübersicht. Fahrten lassen sich auf den USB-Stick exportieren.'],
+['fuel',2,'Заправки','Refuelling','Tankowania','Tanken','История заправок.','Your refuelling history.','Historia tankowań.','Alle Tankvorgänge im Überblick.'],
+['dynamics',3,'Динамика','Dynamics','Dynamika','Fahrdynamik','Перегрузка, занос и скорость каждого колеса.','G-force, drift angle and the speed of each wheel.','Przeciążenie, kąt poślizgu i prędkość każdego koła.','G-Kräfte, Driftwinkel und die Geschwindigkeit jedes Rads.'],
+['battery',3,'АКБ и генератор','Battery and alternator','Akumulator i alternator','Batterie und Lichtmaschine','Заряд, ток и напряжение. Машина на экране в вашем кузове.','Charge, current and voltage. The car on the screen has your body style.','Ładunek, prąd i napięcie. Auto na ekranie ma Twoje nadwozie.','Ladung, Strom und Spannung. Das Auto im Bild hat Ihre Karosserieform.'],
+['xdrive',3,'xDrive','xDrive','xDrive','xDrive','Полный привод на экране, для машин с xDrive.','All-wheel drive on the screen, for cars with xDrive.','Napęd na cztery koła na ekranie, dla aut z xDrive.','Der Allradantrieb im Bild, für Autos mit xDrive.'],
+['faults',3,'Память ошибок','Fault memory','Pamięć błędów','Fehlerspeicher','Читает и стирает ошибки без ноутбука.','Reads and clears faults without a laptop.','Odczytuje i kasuje błędy bez laptopa.','Liest und löscht Fehler ohne Laptop.'],
+['strobe',3,'Стробоскоп','Strobe','Stroboskop','Stroboskop','Вспышки фарами: готовые рисунки или свой.','Headlight flash patterns: ready-made or your own.','Błyski reflektorami: gotowe wzory lub własny.','Blinkmuster der Scheinwerfer: fertige oder ein eigenes.']];
+let lang='ru',sty='s',cur=0,ang=0,cp=false,full=false;
+const load=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const langs=['ru','en','pl','de'],en=()=>langs.indexOf(lang);
+// the screens are recorded in Russian and English only
+const dir={s:'standard',m:'modern',c:'classic'},src=n=>`screens/${dir[sty]}/${n}-${lang==='ru'?'ru':'en'}.webp`;
+const setImg=(e,n,alt)=>{if(e.getAttribute('src')!==src(n))e.src=src(n);e.alt=alt};
+
+// letters typed in the Russian layout that look like the Latin ones, plus ф30 -> f30
+const look={'а':'a','в':'b','е':'e','к':'k','м':'m','н':'h','о':'o','р':'p','с':'c','т':'t','у':'y','х':'x','ф':'f','д':'d','и':'i','з':'z','б':'b','л':'l'};
+const norm=s=>s.toLowerCase().replace(/бмв|bmw/g,' ').replace(/[а-я]/g,c=>look[c]||c).replace(/([a-z])[\s-]+(?=\d)/g,(m,a,i,t)=>/(^|\s)[a-z]$/.test(t.slice(0,i+1))?a:m).trim();
+const words=s=>norm(s).split(/[\s,]+/).filter(Boolean);
+function find(){
+ const w=words($('q').value),model=new Set(cars.flatMap(c=>norm(c[0]).split(/\s+/))),hit=cars.filter(c=>{const t=norm(c.join(' ')).split(/\s+/);return w.every(x=>t.some(y=>model.has(x)?y===x:y.startsWith(x)))});
+ $('list').innerHTML=hit.map(c=>`<li><b><i>BMW </i>${c[0]}</b><span class="big">${c[1]}</span><span>${c[2]}</span><span class="dim">${c[3]}</span></li>`).join('');
+ $('list').classList.toggle('cut',!full&&!w.length);$('none').hidden=hit.length>0;$('count').hidden=!hit.length;
+ const n=hit.length,form=new Intl.PluralRules(lang).select(n),
+  noun={ru:{one:'машина',few:'машины',other:'машин'},en:{one:'car',other:'cars'},pl:{one:'auto',few:'auta',other:'aut'},de:{one:'Auto',other:'Autos'}}[lang];
+ $('count').textContent=(w.length?['Нашлось: ','Found: ','Znaleziono: ','Gefunden: '][en()]:'')+n+' '+(noun[form]||noun.other);
+}
+function show(){
+ const s=scr[cur],e=en();
+ setImg($('shot'),s[0],s[2+e]);$('sn').textContent=s[2+e];$('sd').textContent=s[6+e];
+ $('tabs').innerHTML=groups.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===s[1]}">${g[e]}</button>`).join('');
+ $('spin').style.transform=`rotate(${ang}deg)`;
+}
+function go(d){cur=(cur+d+scr.length)%scr.length;ang+=d*24;show()}
+function all(){
+ const e=en();root.lang=lang;root.dataset.style=sty;
+ $('lang').value=lang;
+ for(const b of $('keys').children)b.setAttribute('aria-pressed',b.dataset.s===sty);
+ setImg($('hero'),'track',scr[1][2+e]);setImg($('menu'),'menu','BimmerDeck');
+ for(const a of document.querySelectorAll('[data-issue]')){const k=a.dataset.issue,n={works:1,idea:2,bug:3}[k];a.href=`${repo}/issues/new?template=${e?'a':'b'}-${n}-${k}-${e?'en':'ru'}.yml`}
+ $('prev').ariaLabel=['Предыдущий экран','Previous screen','Poprzedni ekran','Vorige Ansicht'][e];$('next').ariaLabel=['Следующий экран','Next screen','Następny ekran','Nächste Ansicht'][e];
+ $('vers').innerHTML=vers.map(v=>`<li><a href="${repo}/raw/main/BimmerDeck-${v[0]}-USB.zip"><span><span class="big">${v[0]}</span>${v[1+e]}</span><span>zip</span></a></li>`).join('');
+ find();show();
+}
+$('spin').innerHTML=Array.from({length:30},(_,i)=>`<path d="M80 15v12" stroke="${i%5?'#4a4f55':'#c9cdd2'}" stroke-width="3" stroke-linecap="round" transform="rotate(${i*12} 80 80)"/>`).join('');
+$('tips').innerHTML=['320d','F10','X5','N47','M5'].map(t=>`<button>${t}</button>`).join('');
+$('tips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;find()}};
+$('q').oninput=find;
+$('all').onclick=()=>{full=true;find()};
+$('keys').onclick=e=>{const b=e.target.closest('button');if(b){sty=b.dataset.s;save('bd-style',sty);all()}};
+$('lang').onchange=e=>{lang=e.target.value;save('bd-lang',lang);all()};
+$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g!==undefined){cur=scr.findIndex(s=>s[1]==g);ang+=24;show();$('tabs').children[g].focus()}};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+let x0=null;const u=$('shot');
+u.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+u.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?1:-1)});
+$('radio').onclick=()=>{cp=!cp;$('menu').hidden=cp;$('cp').toggleAttribute('hidden',!cp)};
+const l=load('bd-lang'),s=load('bd-style');
+const n=(navigator.language||'ru').slice(0,2).toLowerCase();
+lang=langs.includes(l)?l:langs.includes(n)?n:['uk','be','kk'].includes(n)?'ru':'en';
+if(s&&'smc'.includes(s))sty=s;
+all();
+}
+</script>
+</body>
+</html>
