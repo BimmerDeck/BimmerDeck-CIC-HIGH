@@ -111,7 +111,6 @@ The values in the pictures are examples.
 |---|---|
 | **1.19.0, stable** | [zip](../../raw/main/BimmerDeck-1.19.0-USB.zip) |
 | **1.20.0, test** | [zip](../../raw/main/BimmerDeck-1.20.0-USB.zip) |
-| **1.15.1, previous test, CFW 0.12.0** | [zip](../../raw/main/BimmerDeck-1.15.1-USB.zip) |
 
 **You need:** CIC with the wide 8.8" screen and `REMOTE_HMI` coded active.
 
