@@ -123,6 +123,7 @@ The values in the pictures are examples.
 | **BMW 320d** | E91 | N47D20C | 2012 |
 | **BMW 320d** | E90 | N47 | 2010 |
 | **BMW 318d** | E90 | N47 | 2010 |
+| **BMW 325i** | E90 | N52 | 2011 |
 | **BMW 320d** | E92 | N47 | 2008 |
 | **BMW 325d** | E93 | M57 | 2009 |
 | **BMW 320i** | F30 | N20 | 2012 |
