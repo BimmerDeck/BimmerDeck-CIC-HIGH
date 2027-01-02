@@ -153,6 +153,7 @@ The values in the pictures are examples.
 - Read and clear faults
 - Performance timer
 - Dynamics, injectors, battery and alternator
+- On M57 engines the injector correction is not available from the engine control unit
 - xDrive for all-wheel-drive cars (xDrive can be switched off until the ignition is switched off)
 - Export of trips and logs to the stick
 - CarPlay and Android Auto, the RADIO button switches between CarPlay and BimmerDeck
