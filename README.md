@@ -112,7 +112,7 @@ The values in the pictures are examples.
 | Version | Archive for the USB stick, without Windows |
 |---|---|
 | **1.19.0, stable** | [zip](../../raw/main/BimmerDeck-1.19.0-USB.zip) |
-| **1.20.0, test** | [zip](../../raw/main/BimmerDeck-1.20.0-USB.zip) |
+| **1.23.0, test** | [zip](../../raw/main/BimmerDeck-1.23.0-USB.zip) |
 
 **You need:** CIC with the wide 8.8" screen and `REMOTE_HMI` coded active.
 
@@ -152,15 +152,19 @@ The values in the pictures are examples.
 - Particulate filter, intake and EGR
 - Read and clear faults
 - Performance timer
-- Dynamics, injectors, battery and alternator
+- Dynamics, gear, injectors, battery and alternator
 - On M57 engines the injector correction is not available from the engine control unit
 - xDrive for all-wheel-drive cars (xDrive can be switched off until the ignition is switched off)
 - Export of trips and logs to the stick
 - CarPlay and Android Auto, the RADIO button switches between CarPlay and BimmerDeck
 - Strobe for closed areas
 
-## New in 1.20.0, test
+## New in 1.23.0, test
 
+- "Gear" screen: current gear, engine speed and temperatures, with an automatic also the gearbox oil
+- Fixed: switching xDrive off on the E and F series, the first press takes about 20 seconds
+- CarPlay 2026.12.19, its settings are on one page
+- No "Injectors" item on M57 engines: the engine unit does not give this data
 - Strobe for the F01, F02, F10, F11, F20 and F30
 - More data for the diesels M47, M57, N47, N57
 - More data for the petrol engines N45, N46, N62, N63, S65, S85
