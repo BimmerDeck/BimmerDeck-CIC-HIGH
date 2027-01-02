@@ -181,6 +181,8 @@ The values in the pictures are examples.
 - CarPlay by cable or by Wi-Fi (RTL8821CU USB adapter)
 - Android Auto by cable
 - You need your own certificates: put them into the `certificates` folder next to the program
+- The installer requires two files: MFI\certificate.p7b and MFI\identity.pk8 (PKCS#8 DER). Without them, CarPlay won't connect.
+The [Roylyl/MacPlay](https://github.com/Roylyl/MacPlay) project [references an experimental identity from DiPlay 0.2.6](https://github.com/Roylyl/MacPlay/blob/main/assets/authentication/SOURCE.txt), but redistribution rights and Apple/MFi certification are unverified. Use only identity files you are authorized to use. The installer cannot generate them.
 
 ## Installation
 
